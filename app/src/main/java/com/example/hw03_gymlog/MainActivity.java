@@ -4,20 +4,14 @@ import android.os.Bundle;
 import android.text.method.ScrollingMovementMethod;
 import android.util.Log;
 import android.view.View;
-import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.example.hw03_gymlog.database.Entities.GymLog;
+import com.example.hw03_gymlog.database.entities.GymLog;
 import com.example.hw03_gymlog.database.GymLogRepository;
 import com.example.hw03_gymlog.databinding.ActivityMainBinding;
 
 import java.util.ArrayList;
-import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -27,6 +21,9 @@ public class MainActivity extends AppCompatActivity {
     String exercise = "";
     double weight = 0.0;
     int reps = 0;
+
+    //TODO: Add login information.
+    int loggedInUserId = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
         if(exercise.isEmpty()){
             return;
         }
-        GymLog log = new GymLog(exercise, weight, reps);
+        GymLog log = new GymLog(exercise, weight, reps, loggedInUserId);
         repository.insertGymLog(log);
     }
 

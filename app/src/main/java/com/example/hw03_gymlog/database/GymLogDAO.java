@@ -5,7 +5,7 @@ import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
-import com.example.hw03_gymlog.database.Entities.GymLog;
+import com.example.hw03_gymlog.database.entities.GymLog;
 
 import java.util.List;
 

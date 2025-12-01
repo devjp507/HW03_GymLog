@@ -10,18 +10,20 @@ import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-import com.example.hw03_gymlog.database.Entities.GymLog;
+import com.example.hw03_gymlog.database.entities.GymLog;
 import com.example.hw03_gymlog.MainActivity;
+import com.example.hw03_gymlog.database.entities.User;
 import com.example.hw03_gymlog.database.typeConverters.LocalDateTypeConverter;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 @TypeConverters(LocalDateTypeConverter.class)
-@Database(entities = {GymLog.class}, version = 1, exportSchema = false)
+@Database(entities = {GymLog.class, User.class}, version = 1, exportSchema = false)
 public abstract class GymLogDatabase extends RoomDatabase {
 
-    private static final String DATABASE_NAME = "Gym_Log_database";
+    public static final String USER_TABLE = "usertable";
+    private static final String DATABASE_NAME = "GymLogDatabase";
     public static final String GYM_LOG_TABLE = "gymLogTable";
 
     private static volatile GymLogDatabase INSTANCE;
@@ -48,12 +50,23 @@ public abstract class GymLogDatabase extends RoomDatabase {
     }
     private static final RoomDatabase.Callback addDefaultValues = new RoomDatabase.Callback(){
         @Override
-        public void onCreate(@NonNull SupportSQLiteDatabase db){
+        public void onCreate(@NonNull SupportSQLiteDatabase db) {
             super.onCreate(db);
             Log.i(MainActivity.TAG, "DATABASE CREATED!");
-            //TODO: Add databaseWriteExecutor.execute(() ->{...}
+            databaseWriteExecutor.execute(() -> {
+                UserDAO dao = INSTANCE.userDAO();
+                dao.deleteAll();
+                User admin = new User("admin1", "admin1");
+                admin.setAdmin(true);
+                dao.insert(admin);
+
+                User testUser1 = new User("testuser1", "testuser1");
+                dao.insert(testUser1);
+            });
         }
     };
 
     public abstract GymLogDAO gymLogDAO();
+
+    public abstract UserDAO userDAO();
 }
